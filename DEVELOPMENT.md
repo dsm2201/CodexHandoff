@@ -3,7 +3,7 @@
 ## Publishing a stable release
 
 1. Update the version in `package.json` and both references in `scripts/Preview.ps1`. Update the changelog and test notes. Keep the public key in `lib/release-key.json` unchanged.
-2. Run `npm test` and `npm run build` on Windows x64. Inspect the file list printed by vsce. Keep runtime settings, SSH material and test user data outside the repository and the VSIX.
+2. Run `npm install`, `npm run build` and `npm test` on Windows x64. Building first also exercises the launcher staging path in the router test. Inspect the file list printed by vsce. Keep runtime settings, SSH material and test user data outside the repository and the VSIX.
 3. Use `pwsh -NoProfile -File scripts/sign.ps1` from the maintainer's Windows profile. This uses a non-exportable RSA signing key in the Windows current-user key store. Only the public key is part of the repository. The signature covers the extension ID, stable version and SHA-256 digest, each followed by LF.
 4. Run `node test/update-smoke.js <older-trusted-vsix>` on a machine with a per-user VS Code installation. The isolated test uses the real install command and signed package with local GitHub fixtures. It does not update the normal profile.
 5. Push the reviewed commit and matching `vX.Y.Z` tag to the intended repository. Prepare a GitHub Release as a draft. Attach both `codex-handoff-X.Y.Z.vsix` and `codex-handoff-X.Y.Z.vsix.sig` before publishing as the latest stable release. A commit, draft or prerelease alone does not trigger an install.

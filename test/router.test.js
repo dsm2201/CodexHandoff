@@ -4,11 +4,21 @@ const assert=require("node:assert/strict");
 const {spawn}=require("node:child_process");
 const {createInterface}=require("node:readline");
 const path=require("node:path"),fs=require("node:fs"),os=require("node:os");
-const {stage}=require("../lib/setup");
+function prepareRouter(dir,config){
+    // Exercise production staging when a build is available. The RPC fixture
+    // itself only runs JS and should work immediately after a clean clone.
+    if(fs.existsSync(path.resolve(__dirname,"../assets/CodexHandoff.exe"))){
+        return path.dirname(require("../lib/setup").stage(dir,config));
+    }
+    for(const file of ["run.js","router.js"]){
+        fs.copyFileSync(path.resolve(__dirname,"../lib",file),path.join(dir,file));
+    }
+    fs.writeFileSync(path.join(dir,"config.json"),JSON.stringify(config));
+    return dir;
+}
 function harness(t){
     const dir=fs.mkdtempSync(path.join(os.tmpdir(),"Handoff rpc "));
-    const exe=stage(dir,{mode:"direct",remotes:[{name:"Рабочий"},{name:"Спит"}]});
-    const runtime=path.dirname(exe);
+    const runtime=prepareRouter(dir,{mode:"direct",remotes:[{name:"Рабочий"},{name:"Спит"}]});
     fs.writeFileSync(path.join(runtime,"transport.js"),[
         'const {spawn}=require("node:child_process");',
         'const start=label=>spawn(process.execPath,[require("node:path").join(__dirname,"fake.js"),label],{windowsHide:true});',
