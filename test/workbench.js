@@ -1,0 +1,14 @@
+"use strict";
+const path=require("node:path"),fs=require("node:fs");
+const {spawn}=require("node:child_process");
+const root=process.argv[2];
+if(!root || !path.basename(root).startsWith("handoff-isolated-")||!fs.existsSync(path.join(root,"extensions","dsm2201.codex-handoff-"+require("../package.json").version,"extension.js"))) throw Error("Use a disposable Handoff profile");
+const user=path.join(root,"data","User");
+fs.mkdirSync(user,{recursive:true});
+fs.writeFileSync(path.join(user,"settings.json"),JSON.stringify({"window.restoreWindows":"none","workbench.startupEditor":"none","extensions.autoUpdate":false,"telemetry.telemetryLevel":"off","update.mode":"none","workbench.colorTheme":"Default Dark Modern","workbench.activityBar.location":"hidden","workbench.secondarySideBar.defaultVisibility":"hidden"}));
+const env={...process.env};
+for(const key of Object.keys(env))if(key.startsWith("VSCODE_")||key==="ELECTRON_RUN_AS_NODE")delete env[key];
+const extra=process.argv[3]?["--extensionDevelopmentPath="+path.resolve(process.argv[3])]:[];
+const child=spawn(path.join(env.LOCALAPPDATA,"Programs","Microsoft VS Code","Code.exe"),[...extra,"--user-data-dir",path.join(root,"data"),"--extensions-dir",path.join(root,"extensions"),"--disable-updates","--skip-welcome","--skip-release-notes","--remote-debugging-address=127.0.0.1","--remote-debugging-port=0","--new-window"],{env,windowsHide:true,stdio:["ignore","ignore","pipe"]});
+child.stderr.on("data",b=>{const port=String(b).match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/);if(port)fs.writeFileSync(path.join(root,"port"),port[1]);});
+child.on("exit",code=>console.log("Isolated VS Code exit",code));

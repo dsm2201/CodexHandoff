@@ -1,0 +1,10 @@
+"use strict";
+const path=require("node:path"),fs=require("node:fs"),{execFileSync}=require("node:child_process");
+const cwd=path.resolve(__dirname,"..");
+const opts={stdio:"inherit",cwd,windowsHide:true};
+const vsce=process.env.VSCE_JS ||require.resolve("@vscode/vsce/vsce");
+fs.mkdirSync(path.join(cwd,"assets"),{recursive:true});
+fs.mkdirSync(path.join(cwd,"..","release"),{recursive:true});
+execFileSync(path.join(process.env.SystemRoot,"Microsoft.NET","Framework64","v4.0.30319","csc.exe"),["/nologo","/optimize+","/target:exe","/reference:System.Management.dll","/out:assets\\CodexHandoff.exe","scripts\\MeshLauncher.cs"],opts);
+for(const f of ["Preview.cmd","Preview.ps1"])fs.copyFileSync(path.join(cwd,"scripts",f),path.join(cwd,"..","release",f));
+execFileSync(process.execPath,[vsce,"package","--no-dependencies","--allow-missing-repository","--skip-license","--out","../release/codex-handoff-"+require("../package.json").version+".vsix"],opts);

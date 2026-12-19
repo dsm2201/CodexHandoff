@@ -1,0 +1,14 @@
+**/*
+!extension.js
+!README.md
+!README.en.md
+!lib/release-key.json
+!package.json
+!package.nls*.json
+!ui/health.*
+!ui/index.html
+!ui/app.js
+!ui/style.css
+!lib/**/*.js
+!scripts/access.ps1
+!assets/CodexHandoff.exe

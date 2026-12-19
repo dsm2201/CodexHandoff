@@ -1,0 +1,30 @@
+{
+  "name":"codex-handoff",
+  "displayName":"Codex Handoff",
+  "description":"Чаты с нескольких компьютеров в обычной панели Codex. Пошаговая настройка Windows и SSH.",
+  "publisher":"dsm2201",
+  "version":"0.5.1",
+  "author":"dsm2201",
+  "repository":{"type":"git","url":"https://github.com/dsm2201/CodexHandoff.git"},
+  "homepage":"https://github.com/dsm2201/CodexHandoff",
+  "bugs":{"url":"https://github.com/dsm2201/CodexHandoff/issues"},
+  "engines":{"vscode":"^1.96.0"},
+  "extensionKind":["ui"],
+  "main":"./extension.js",
+  "activationEvents":["onStartupFinished","onUri"],
+  "categories":["Other"],
+  "capabilities":{"untrustedWorkspaces":{"supported":false},"virtualWorkspaces":{"supported":false}},
+  "devDependencies":{"@vscode/vsce":"4.1.1"},
+  "scripts":{"test":"node --test test/*.test.js","build":"node scripts/build.js"},
+  "contributes":{
+    "configuration":{"title":"Codex Handoff","properties":{
+      "codexHandoff.openOnStartup":{"type":"boolean","default":false,"scope":"application","description":"Открывать мастер окружения при запуске окна VS Code."}
+    }},
+    "commands":[
+      {"command":"codexHandoff.health","category":"Codex Handoff","title":"%status%"},
+      {"command":"codexHandoff.about","category":"Codex Handoff","title":"%about%"},
+      {"command":"codexHandoff.setup","category":"Codex Handoff","title":"%setup%"},
+      {"command":"codexHandoff.resume","category":"Codex Handoff","title":"%legacy%"}
+    ]
+  }
+}

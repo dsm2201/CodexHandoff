@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-@nonce@'; style-src @origin@; img-src @origin@;">
+<link rel="stylesheet" href="@css@"><title>Codex Handoff</title></head>
+<body>
+<header><div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="5" width="17" height="13" rx="3"/><rect x="12" y="14" width="17" height="13" rx="3"/><path d="M8 23h3m10-13h3"/></svg>Codex Handoff</div><div class="right" id="tools"></div></header>
+<div id="progress" hidden></div>
+<main id="root" aria-live="polite"><section class="loading">Проверяю Windows, Codex и сеть…</section></main>
+<div role="status" id="toast" hidden></div>
+<dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+<script nonce="@nonce@" src="@js@"></script></body></html>

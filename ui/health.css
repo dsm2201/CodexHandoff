@@ -1,0 +1,65 @@
+:root{
+  color-scheme:light dark;
+  --muted:var(--vscode-descriptionForeground);
+  --line:var(--vscode-contrastBorder,var(--vscode-widget-border, color-mix(in srgb,currentColor 18%,transparent)));
+  --green:var(--vscode-testing-iconPassed,var(--vscode-charts-green));
+  --amber:var(--vscode-editorWarning-foreground);
+  --blue:var(--vscode-textLink-foreground);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;padding:0 24px 36px;max-width:925px;font:var(--vscode-font-size)/1.52 var(--vscode-font-family);color:var(--vscode-foreground);background:var(--vscode-editor-background);overflow-wrap:anywhere}
+header,.brand,.controls,.line,.buttons,.identity,.name,.stages,h2,#languages{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--line)}
+.brand{font-size:15px;font-weight:600}
+svg{color:var(--blue)}
+button{cursor:pointer;min-height:31px;border:1px solid var(--line);border-radius:5px;padding:5px 11px;background:var(--vscode-button-secondaryBackground);color:var(--vscode-button-secondaryForeground);font:inherit;line-height:1.35}
+button:hover{background:var(--vscode-button-secondaryHoverBackground)}
+button:focus-visible{outline:2px solid var(--vscode-focusBorder);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.primary{color:var(--vscode-button-foreground);background:var(--vscode-button-background);border-color:transparent}
+.primary:hover{background:var(--vscode-button-hoverBackground)}
+#languages{gap:0;flex-wrap:nowrap;border:1px solid var(--line);padding:2px;border-radius:6px}
+#languages button{font-weight:600;font-size:12px;padding:3px 8px;min-height:25px;border:0}
+#languages [aria-pressed=false],.link,#wizard{background:none;color:var(--muted);border-color:transparent}
+.link,#wizard{color:var(--blue)}
+.link:hover,#wizard:hover{text-decoration:underline}
+.top{margin-top:24px}
+.top button{min-height:36px;padding:7px 17px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(20px,4vw,27px);line-height:1.32;letter-spacing:-.4px;margin-bottom:4px;font-weight:600}
+h2{font-size:16px;margin:26px 0 7px;font-weight:600}
+.count,.active{font-size:12px;color:var(--muted);padding:1px 7px;border-radius:5px;background:var(--vscode-badge-background);color:var(--vscode-badge-foreground);font-weight:500}
+h3{font-size:14px;font-weight:600}
+.sub,.hint,.stages{color:var(--muted)}
+small,.stages{font-size:12px}
+.summary{margin:18px 0 4px;gap:5px}
+.counter{font-weight:600}
+.scope{margin-bottom:8px}
+.auto{display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:12px}
+.auto input{accent-color:var(--vscode-button-background);margin:0;width:15px;height:15px}
+.row{border:1px solid var(--line);border-radius:8px;margin:9px 0;padding:14px 16px}
+.row.warn{border-inline-start:3px solid var(--amber)}
+.identity{flex:1 1 220px;align-items:flex-start;flex-wrap:nowrap}
+.grow{flex:1;min-width:0}
+.name{margin-bottom:3px;column-gap:8px;row-gap:4px}
+.buttons{gap:7px}
+.dot{display:grid;place-items:center;flex:none;width:19px;height:19px;line-height:1;margin-top:1px;border-radius:50%;border:1px solid currentColor;color:var(--muted);font-weight:700}
+.good .dot,.done{color:var(--green)}
+.warn .dot{color:var(--amber)}
+.running .dot{border-top-color:transparent;color:var(--blue);font-size:0}
+@media(prefers-reduced-motion:no-preference){.running .dot{animation:spin 1s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:10px 24px;margin:12px 0 0 29px}
+.meter{max-width:380px}
+progress{width:100%;display:block;height:5px;appearance:none;margin:5px 0;border:none}
+progress::-webkit-progress-bar{border-radius:3px;background:var(--vscode-progressBar-background);background:color-mix(in srgb,currentColor 17%,transparent)}
+progress::-webkit-progress-value{background:var(--blue);border-radius:3px}
+.stages{gap:4px 16px;margin:11px 0 0 29px}
+.detail{margin:14px 0 0 29px;padding-top:12px;border-top:1px solid var(--line)}
+ol{margin:8px 0 15px;padding-inline-start:1.5em}
+li{margin:5px 0}
+.hint{margin-top:26px;border-top:1px solid var(--line);padding:15px 0 0}
+#note{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:10px 14px;border:1px solid var(--line);border-radius:5px;background:var(--vscode-notifications-background);color:var(--vscode-notifications-foreground);box-shadow:0 3px 12px #0003}
+@media(max-width:540px){body{padding:0 12px 20px}.row{padding:12px}.meters,.stages,.detail{margin-left:0}.controls{gap:4px}#wizard{padding-left:0}.buttons{gap:5px}.line{gap:6px}.top{margin-top:15px}}

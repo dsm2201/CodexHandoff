@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-@nonce@'; style-src @origin@; img-src @origin@">
+<title>Codex Handoff</title>
+<link rel="stylesheet" href="@css@">
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="5" width="17" height="13" rx="3"/><rect x="12" y="14" width="17" height="13" rx="3"/><path d="M8 23h3m10-13h3"/></svg>Codex Handoff</div>
+<div class="controls"><button id="wizard" data-action="wizard"></button>
+<button id="about" data-action="about" class="link"></button>
+<div role="group" id="languages"><button data-action="lang" data-lang="ru">RU</button><button data-action="lang" data-lang="en">EN</button></div></div>
+</header>
+<main id="root"></main>
+<div id="note" role="status" hidden></div>
+<script nonce="@nonce@" src="@js@"></script>
+</body></html>
